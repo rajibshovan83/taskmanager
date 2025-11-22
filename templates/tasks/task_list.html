@@ -1,0 +1,40 @@
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-2">
+        <select name="status" class="form-select">
+            <option value="">Status</option>
+            <option value="Pending" {% if request.GET.status == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="In Progress" {% if request.GET.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Completed" {% if request.GET.status == 'Completed' %}selected{% endif %}>Completed</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="priority" class="form-select">
+            <option value="">Priority</option>
+            <option value="Low" {% if request.GET.priority == 'Low' %}selected{% endif %}>Low</option>
+            <option value="Medium" {% if request.GET.priority == 'Medium' %}selected{% endif %}>Medium</option>
+            <option value="High" {% if request.GET.priority == 'High' %}selected{% endif %}>High</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="due" class="form-select">
+            <option value="">Due Date</option>
+            <option value="today" {% if request.GET.due == 'today' %}selected{% endif %}>Today</option>
+            <option value="week" {% if request.GET.due == 'week' %}selected{% endif %}>This Week</option>
+            <option value="overdue" {% if request.GET.due == 'overdue' %}selected{% endif %}>Overdue</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="sort" class="form-select">
+            <option value="">Sort</option>
+            <option value="newest" {% if request.GET.sort == 'newest' %}selected{% endif %}>Newest</option>
+            <option value="oldest" {% if request.GET.sort == 'oldest' %}selected{% endif %}>Oldest</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="search" placeholder="Search tasks..." class="form-control" value="{{ request.GET.search }}">
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-outline-secondary w-100">Filter</button>
+    </div>
+</form>
